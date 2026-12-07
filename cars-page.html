@@ -1,0 +1,371 @@
+<section id="cars-page">
+  <div class="container">
+
+    <h2 class="section-title">
+      Наш <span>автопарк</span>
+    </h2>
+
+    <div class="cars-grid" id="cars-grid"></div>
+
+  </div>
+</section>
+
+<style>
+#cars-page {
+  --bg: #212121;
+  --black: #080808;
+  --yellow: #f8ff23;
+  --white: #ffffff;
+  --gray: #d4d4d4;
+  background: var(--black);
+  color: var(--white);
+  font-family: Helvetica, Arial, sans-serif;
+  letter-spacing: -0.4px;
+  width: 100%;
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+#cars-page * {
+  box-sizing: border-box;
+}
+
+#cars-page .container {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+#cars-page .section-title {
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: normal;
+  margin: 0 0 45px;
+  text-transform: uppercase;
+}
+
+#cars-page .section-title span {
+  color: var(--yellow);
+}
+
+#cars-page .cars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+#cars-page .car {
+  background: var(--bg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: transform .25s;
+}
+
+#cars-page .car:hover {
+  transform: translateY(-5px);
+}
+
+#cars-page .car-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #292929;
+  display: block;
+}
+
+#cars-page .car-info {
+  padding: 22px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#cars-page .car h3 {
+  font-size: 25px;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+
+#cars-page .car p {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 25px;
+}
+
+#cars-page .price {
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: auto;
+  margin-bottom: 18px;
+}
+
+#cars-page .price span {
+  font-size: 15px;
+  font-weight: normal;
+  color: var(--gray);
+}
+
+#cars-page .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  padding: 17px 30px;
+  border: 0;
+  background: var(--yellow);
+  color: #000;
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .25s, transform .25s;
+}
+
+#cars-page .btn:hover {
+  background: #dce500;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  #cars-page .cars-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  #cars-page {
+    padding: 65px 0;
+  }
+
+  #cars-page .container {
+    width: calc(100% - 30px);
+  }
+
+  #cars-page .section-title {
+    margin-bottom: 28px;
+  }
+
+  #cars-page .cars-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #cars-page .car h3 {
+    font-size: 22px;
+  }
+
+  #cars-page .btn {
+    font-size: 14px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const root = document.getElementById('cars-page');
+
+  if (!root || root.dataset.initialized) return;
+  root.dataset.initialized = 'true';
+
+  const cars = [
+    {
+      name: 'BMW M4 Competition',
+      image: 'https://testologia.ru/cars-images/1.png',
+      description: 'Идеальный баланс скорости и стиля. 510 л.с. и драйв, созданный для покорения трасс и городских улиц.',
+      price: '1450'
+    },
+    {
+      name: 'BMW M5',
+      image: 'https://testologia.ru/cars-images/2.png',
+      description: 'Бизнес-класс с душой гонщика. 600 л.с., полный привод и комфорт для самых требовательных.',
+      price: '1600'
+    },
+    {
+      name: 'Lamborghini Huracan Spyder Green',
+      image: 'https://testologia.ru/cars-images/3.png',
+      description: 'Мощь 640 л.с. и открытый верх для ярких приключений.',
+      price: '3200'
+    },
+    {
+      name: 'Ferrari F8 Spider',
+      image: 'https://testologia.ru/cars-images/4.png',
+      description: '720 л.с., аэродинамика F1 и открытая кабина для любителей скорости.',
+      price: '3500'
+    },
+    {
+      name: 'Porsche 911 Targa 4S Yellow',
+      image: 'https://testologia.ru/cars-images/5.png',
+      description: 'Полный привод, 450 л.с. и уникальный стиль Targa.',
+      price: '1800'
+    },
+    {
+      name: 'Mercedes SL 55 AMG',
+      image: 'https://testologia.ru/cars-images/6.png',
+      description: 'Роскошный кабриолет и мощность 469 л.с. для незабываемых поездок.',
+      price: '1700'
+    },
+    {
+      name: 'BMW Z4',
+      image: 'https://testologia.ru/cars-images/7.png',
+      description: 'Компактный кабриолет. Идеальный союз маневренности и элегантного дизайна.',
+      price: '1200'
+    },
+    {
+      name: 'Mercedes C180 Convertible',
+      image: 'https://testologia.ru/cars-images/8.png',
+      description: 'Кабриолет для лёгкого и комфортного вождения.',
+      price: '1000'
+    },
+    {
+      name: 'Chevrolet Corvette Orange',
+      image: 'https://testologia.ru/cars-images/9.png',
+      description: '495 л.с. и яркий спортивный стиль.',
+      price: '1400'
+    },
+    {
+      name: 'Audi R8 Blue',
+      image: 'https://testologia.ru/cars-images/10.png',
+      description: 'Полный привод, 570 л.с. и потрясающий дизайн.',
+      price: '2000'
+    },
+    {
+      name: 'Chevrolet Corvette White',
+      image: 'https://testologia.ru/cars-images/11.png',
+      description: 'Классическая мощь, динамика и стиль для настоящих ценителей.',
+      price: '1350'
+    },
+    {
+      name: 'Ford Mustang Convertible Black',
+      image: 'https://testologia.ru/cars-images/12.png',
+      description: '450 л.с., культовый стиль и свобода под открытым небом.',
+      price: '1250'
+    }
+  ];
+
+  const grid = root.querySelector('#cars-grid');
+
+  cars.forEach(car => {
+    const article = document.createElement('article');
+    article.className = 'car';
+
+    const image = document.createElement('img');
+    image.className = 'car-image';
+    image.src = car.image;
+    image.alt = car.name;
+    image.loading = 'lazy';
+
+    const info = document.createElement('div');
+    info.className = 'car-info';
+
+    const title = document.createElement('h3');
+    title.textContent = car.name;
+
+    const description = document.createElement('p');
+    description.textContent = car.description;
+
+    const price = document.createElement('div');
+    price.className = 'price';
+    price.innerHTML = car.price + ' $ <span>/ сутки</span>';
+
+    const button = document.createElement('a');
+	button.className = 'btn';
+	button.href = '#booking';
+	button.textContent = 'ЗАБРОНИРОВАТЬ';
+
+	
+	button.addEventListener('click', function(event) {
+	event.preventDefault();
+
+	// Ищем нужный автомобиль во всех списках Tilda
+	function selectCar(attempt = 0) {
+		const selects = document.querySelectorAll('select');
+		let selected = false;
+
+		selects.forEach(select => {
+		const options = Array.from(select.options);
+
+		const matchingOption = options.find(option => {
+			const optionText = option.textContent
+			.trim()
+			.replace(/\s+/g, ' ')
+			.toLowerCase();
+
+			const optionValue = option.value
+			.trim()
+			.replace(/\s+/g, ' ')
+			.toLowerCase();
+
+			const carName = car.name
+			.trim()
+			.replace(/\s+/g, ' ')
+			.toLowerCase();
+
+			return optionText === carName || optionValue === carName;
+		});
+
+		if (matchingOption) {
+			select.value = matchingOption.value;
+			matchingOption.selected = true;
+
+			select.dispatchEvent(
+			new Event('input', { bubbles: true })
+			);
+
+			select.dispatchEvent(
+			new Event('change', { bubbles: true })
+			);
+
+			selected = true;
+		}
+		});
+
+		// Повторяем поиск, если форма ещё не загрузилась
+		if (!selected && attempt < 20) {
+		setTimeout(() => selectCar(attempt + 1), 250);
+		}
+
+		if (!selected && attempt === 20) {
+		console.warn(
+			'Не удалось найти автомобиль в списках Tilda:',
+			car.name
+		);
+		}
+	}
+
+	// Плавная прокрутка к форме бронирования
+	function scrollToBooking() {
+	const bookingBlock =
+		document.getElementById('booking') ||
+		document.querySelector('[name="booking"]');
+
+	if (!bookingBlock) {
+		console.warn('Не найден элемент с якорем booking');
+		return;
+	}
+
+	const top =
+		bookingBlock.getBoundingClientRect().top +
+		window.pageYOffset - 20;
+
+	window.scrollTo({
+		top: top,
+		behavior: 'smooth'
+	});
+	}
+
+	// Даём Tilda время обработать нажатие
+	setTimeout(scrollToBooking, 300);
+
+	// Выбираем автомобиль
+	selectCar();
+	});
+
+
+    info.append(title, description, price, button);
+    article.append(image, info);
+    grid.appendChild(article);
+  });
+})();
+</script>
